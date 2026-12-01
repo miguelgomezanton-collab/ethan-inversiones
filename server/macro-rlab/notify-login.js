@@ -1,14 +1,8 @@
-// ═══════════════════════════════════════════════
-// NOTIFY-LOGIN — Notificación de acceso a ETHAN
-// Manda un email informativo a miguel@miralbellguerin.com
-// cada vez que alguien inicia sesión en la plataforma.
-// ═══════════════════════════════════════════════
+// server/macro-rlab/notify-login.js
+// Notificación por email cuando alguien inicia sesión en ETHAN.
+// Llamado desde api/macro-rlab/[action].js como acción 'notify-login'.
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
+export default async function notifyLoginHandler(req, res) {
   const { email, timestamp } = req.body || {};
 
   if (!email) {
@@ -45,21 +39,16 @@ export default async function handler(req, res) {
               <span style="font-size: 32px;">📊</span>
               <h1 style="margin: 8px 0 0; font-size: 20px; color: #4ade80; letter-spacing: 0.05em;">ETHAN MERCADOS</h1>
             </div>
-
             <div style="background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
               <p style="margin: 0 0 4px; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em;">Nuevo acceso detectado</p>
               <p style="margin: 0; font-size: 18px; color: #f1f5f9; font-weight: 600;">${email}</p>
             </div>
-
-            <div style="display: flex; gap: 12px; margin-bottom: 20px;">
-              <div style="flex: 1; background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; padding: 16px;">
-                <p style="margin: 0 0 4px; font-size: 11px; color: #94a3b8; text-transform: uppercase;">Fecha y hora</p>
-                <p style="margin: 0; font-size: 14px; color: #e2e8f0;">${fechaStr}</p>
-              </div>
+            <div style="background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+              <p style="margin: 0 0 4px; font-size: 11px; color: #94a3b8; text-transform: uppercase;">Fecha y hora</p>
+              <p style="margin: 0; font-size: 14px; color: #e2e8f0;">${fechaStr}</p>
             </div>
-
             <p style="margin: 0; font-size: 12px; color: #64748b; text-align: center; border-top: 1px solid #2d3748; padding-top: 16px;">
-              Este es un aviso automático de ETHAN Mercados · No requiere acción
+              Aviso automático de ETHAN Mercados · No requiere acción
             </p>
           </div>
         `

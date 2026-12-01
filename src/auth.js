@@ -39,7 +39,7 @@ export async function login(email, password) {
   try {
     await signInWithEmailAndPassword(auth, email, password);
     // Notificación informativa a Miguel (fire-and-forget, no bloquea el login)
-    fetch('/api/notify-login', {
+    fetch('/api/macro-rlab/notify-login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, timestamp: Date.now() })

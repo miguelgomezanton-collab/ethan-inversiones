@@ -22,7 +22,8 @@ import researchHandler    from '../../server/macro-rlab/research.js';
 import executeHandler     from '../../server/macro-rlab/execute.js';
 import resultsHandler     from '../../server/macro-rlab/results.js';
 import closeHandler       from '../../server/macro-rlab/close.js';
-import etfHoldingsHandler from '../../server/etf-holdings/handler.js';
+import etfHoldingsHandler  from '../../server/etf-holdings/handler.js';
+import notifyLoginHandler   from '../../server/macro-rlab/notify-login.js';
 
 // Métodos HTTP permitidos por acción
 const ALLOWED_METHODS = {
@@ -32,6 +33,7 @@ const ALLOWED_METHODS = {
   results:         ['GET'],
   close:           ['POST'],
   'etf-holdings':  ['GET'],
+  'notify-login':  ['POST'],
 };
 
 const HANDLERS = {
@@ -41,6 +43,7 @@ const HANDLERS = {
   results:         resultsHandler,
   close:           closeHandler,
   'etf-holdings':  etfHoldingsHandler,
+  'notify-login':  notifyLoginHandler,
 };
 
 export default async function handler(req, res) {
