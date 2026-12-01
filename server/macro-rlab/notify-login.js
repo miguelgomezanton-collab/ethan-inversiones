@@ -31,7 +31,7 @@ export default async function notifyLoginHandler(req, res) {
       },
       body: JSON.stringify({
         from: 'ETHAN Mercados <onboarding@resend.dev>',
-        to: ['miguel@miralbellguerin.com'],
+        to: ['miguel.gomez.anton@gmail.com'],
         subject: `🔐 Acceso a ETHAN — ${email}`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px; background: #0f1117; color: #e2e8f0; border-radius: 12px;">
