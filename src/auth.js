@@ -38,6 +38,12 @@ export function getCurrentUser() {
 export async function login(email, password) {
   try {
     await signInWithEmailAndPassword(auth, email, password);
+    // Notificación informativa a Miguel (fire-and-forget, no bloquea el login)
+    fetch('/api/notify-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, timestamp: Date.now() })
+    }).catch(() => {}); // silencioso si falla
     return { ok: true };
   } catch (err) {
     return { ok: false, error: mapAuthError(err.code) };
